@@ -98,6 +98,8 @@ public class Consts {
     public static final byte CLASS_RANDOMDATA_ONESHOT          = (byte) 0x2b;      
     public static final byte CLASS_INITIALIZEDMESSAGEDIGEST    = (byte) 0x2c;      
     public static final byte CLASS_INITIALIZEDMESSAGEDIGEST_ONESHOT    = (byte) 0x2d;      
+    public static final byte CLASS_PQCKEYFACTORY               = (byte) 0x2e;      
+    public static final byte CLASS_KEM                         = (byte) 0x2f;      
     
     
     public static final byte UNUSED    = (byte) -1;     

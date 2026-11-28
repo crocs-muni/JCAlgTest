@@ -54,6 +54,8 @@ def main(argv):
     process_api_version('src/', 'src304/', 'build304', {'//jc304': True, '//jc305': False})
     # JC 3.0.5 API
     process_api_version('src/', 'src305/', 'build305', {'//jc304': True, '//jc305': True})
+    # JC 3.2 API (PQC preview, needs Java Card SDK 26.1 converter with -enable-preview)
+    process_api_version('src/', 'src32/', 'build32', {'//jc304': True, '//jc305': True, '//jc32': True})
 
 
     print('All files processed and converted')

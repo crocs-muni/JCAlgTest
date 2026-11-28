@@ -307,6 +307,26 @@ public class AlgSupportTest {
                catch (CryptoException e) { apdubuf[(short) (ISO7816.OFFSET_CDATA + offset)] = (byte) (e.getReason() + SUPP_ALG_EXCEPTION_CODE_OFFSET);} //jc305
                break;
            } 
+           case Consts.CLASS_PQCKEYFACTORY: {
+               // data: NamedParameterSpec name (2B), 0 = expanded private key, 1 = seed private key expanded afterwards
+//               try { //jc32
+//                   short name = Util.makeShort(modular_param1, modular_param2); //jc32
+//                   PublicKey pub = (PublicKey) javacardx.security.pqc.PQCKeyFactory.buildKey(name, KeyBuilder.ATTR_PUBLIC); //jc32
+//                   PrivateKey priv = (PrivateKey) javacardx.security.pqc.PQCKeyFactory.buildKey(name, KeyBuilder.ATTR_PRIVATE); //jc32
+//                   if (modular_param3 == 0) { javacardx.security.pqc.PQCKeyFactory.generateKeyPair(pub, priv); } //jc32
+//                   else { PrivateKey seed = (PrivateKey) javacardx.security.pqc.PQCKeyFactory.buildKey(name, (short) (KeyBuilder.ATTR_PRIVATE | javacardx.security.pqc.PQCKeyFactory.ATTR_SEED)); javacardx.security.pqc.PQCKeyFactory.generateKeyPair(pub, seed); javacardx.security.pqc.PQCKeyFactory.generateKeyPair(seed, null, priv); } //jc32
+//                   m_key1 = priv; //jc32
+//                   apdubuf[(short) (ISO7816.OFFSET_CDATA + offset)] = SUPP_ALG_SUPPORTED; //jc32
+//               } //jc32
+//               catch (CryptoException e) { apdubuf[(short) (ISO7816.OFFSET_CDATA + offset)] = (byte) (e.getReason() + SUPP_ALG_EXCEPTION_CODE_OFFSET);} //jc32
+               break;
+           }
+           case Consts.CLASS_KEM: {
+               // data: NamedParameterSpec name (2B)
+//               try {m_object = javacardx.crypto.kem.KEM.getInstance(javacardx.crypto.kem.KEM.ALG_ML_KEM, NamedParameterSpec.getInstance(Util.makeShort(modular_param1, modular_param2)), (short) (javacardx.crypto.kem.KEM.MODE_ENCAPSULATION | javacardx.crypto.kem.KEM.MODE_DECAPSULATION)); apdubuf[(short) (ISO7816.OFFSET_CDATA + offset)] = SUPP_ALG_SUPPORTED;} //jc32
+//               catch (CryptoException e) { apdubuf[(short) (ISO7816.OFFSET_CDATA + offset)] = (byte) (e.getReason() + SUPP_ALG_EXCEPTION_CODE_OFFSET);} //jc32
+               break;
+           }
            default:
                ISOException.throwIt(ISO7816.SW_INCORRECT_P1P2);
         }
