@@ -929,7 +929,7 @@ public class CardMngr {
             pValue.append(message);            
         }            
 
-        message += "\r\n";
+        message = "\r\n";
 
         pFile.write(message.getBytes());
         pValue.append(message);
@@ -978,7 +978,7 @@ public class CardMngr {
             pValue.append(message);            
         }            
 
-        message += "\r\n";
+        message = "\r\n";
 
         pFile.write(message.getBytes());
         pValue.append(message);
