@@ -677,6 +677,7 @@ public class SingleModeTest {
      * Byte array containing lengths of keys in 'javacard.security.KeyPair' class in hexadecimal form.
      * Every line is one key length value.
      */
+    // BUGBUG: KEY_LENGTHS_HEX needs refactoring, this construction with absolute offsets is very fragile to any addition. Replace with KEYBUILDER_TEST_CFGS style 
     public static final byte[] KEY_LENGTHS_HEX = {
         // class EC FP [00 - 15]
         (byte) 0x00, (byte) 0x70, // [00,01] - 112
@@ -692,7 +693,7 @@ public class SingleModeTest {
         (byte) 0x00, (byte) 0x83, // [18,19] - 131
         (byte) 0x00, (byte) 0xA3, // [20,21] - 163
         (byte) 0x00, (byte) 0xC1, // [22,23] - 193
-        // classes RSA, RSACRT [24 - 43]
+        // classes RSA, RSACRT [24 - 45]
         (byte) 0x02, (byte) 0x00, // [24,25] - 512
         (byte) 0x02, (byte) 0xE0, // [26,27] - 736
         (byte) 0x03, (byte) 0x00, // [28,29] - 768
@@ -702,20 +703,21 @@ public class SingleModeTest {
         (byte) 0x06, (byte) 0x00, // [36,37] - 1536
         (byte) 0x07, (byte) 0xC0, // [38,39] - 1984
         (byte) 0x08, (byte) 0x00, // [40,41] - 2048
-        (byte) 0x10, (byte) 0x00, // [42,43] - 4096
-        // class DES [44 - 49]
-        (byte) 0x00, (byte) 0x40, // [44,45] - 64
-        (byte) 0x00, (byte) 0x80, // [46,47] - 128
-        (byte) 0x00, (byte) 0xC0, // [48,49] - 192
-        // class AES [50 - 55]
-        (byte) 0x00, (byte) 0x80, // [50,51] - 128
-        (byte) 0x00, (byte) 0xC0, // [52,53] - 192
-        (byte) 0x01, (byte) 0x00, // [54,55] - 256
-        // class HMAC [56 - 63]
-        (byte) 0x00, (byte) 0x01, // [56,57] - 1
-        (byte) 0x01, (byte) 0x00, // [58,59] - 256
-        (byte) 0x01, (byte) 0x80, // [60,61] - 384
-        (byte) 0x02, (byte) 0x00, // [62,63] - 512
+        (byte) 0x0C, (byte) 0x00, // [42,43] - 3072
+        (byte) 0x10, (byte) 0x00, // [44,45] - 4096
+        // class DES [46 - 51]
+        (byte) 0x00, (byte) 0x40, // [46,47] - 64
+        (byte) 0x00, (byte) 0x80, // [48,49] - 128
+        (byte) 0x00, (byte) 0xC0, // [50,51] - 192
+        // class AES [52 - 57]
+        (byte) 0x00, (byte) 0x80, // [52,53] - 128
+        (byte) 0x00, (byte) 0xC0, // [54,55] - 192
+        (byte) 0x01, (byte) 0x00, // [56,57] - 256
+        // class HMAC [58 - 65]
+        (byte) 0x00, (byte) 0x01, // [58,59] - 1
+        (byte) 0x01, (byte) 0x00, // [60,61] - 256
+        (byte) 0x01, (byte) 0x80, // [62,63] - 384
+        (byte) 0x02, (byte) 0x00, // [64,65] - 512
     };    
     
     public final static int CLOCKS_PER_SEC = 1000;
