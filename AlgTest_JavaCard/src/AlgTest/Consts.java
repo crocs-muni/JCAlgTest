@@ -98,6 +98,8 @@ public class Consts {
     public static final byte CLASS_RANDOMDATA_ONESHOT          = (byte) 0x2b;      
     public static final byte CLASS_INITIALIZEDMESSAGEDIGEST    = (byte) 0x2c;      
     public static final byte CLASS_INITIALIZEDMESSAGEDIGEST_ONESHOT    = (byte) 0x2d;      
+    public static final byte CLASS_PQCKEYFACTORY               = (byte) 0x2e;      
+    public static final byte CLASS_KEM                         = (byte) 0x2f;      
     
     
     public static final byte UNUSED    = (byte) -1;     
@@ -121,10 +123,13 @@ public class Consts {
 	// end refactor - do we need this?
         
     
-    public static final short NUM_REPEAT_WHOLE_OPERATION        = (short) 50;
-    public static final short NUM_REPEAT_WHOLE_OPERATION_VARIABLE_DATA = (short) 5;
-    public static final short NUM_REPEAT_WHOLE_MEASUREMENT      = (short) 5;
-    public static final short NUM_REPEAT_WHOLE_MEASUREMENT_KEYPAIRGEN      = (short) 10;
+    // Number of actual internal repeats is computed as NUM_REPEAT_WHOLE_OPERATION / NUM_REPEAT_WHOLE_OPERATION_SLOW_FACTOR
+    // Set NUM_REPEAT_WHOLE_OPERATION_SLOW_FACTOR = 1 to have NUM_REPEAT_WHOLE_OPERATION also for slow operations (asymmetric RSA, ECC...)
+    public static final short NUM_REPEAT_WHOLE_OPERATION                = (short) 50;
+    public static final short NUM_REPEAT_WHOLE_OPERATION_VARIABLE_DATA  = (short) 50;
+    public static final short NUM_REPEAT_WHOLE_OPERATION_SLOW_FACTOR    = (short) 10; 
+    public static final short NUM_REPEAT_WHOLE_MEASUREMENT              = (short) 5;
+    public static final short NUM_REPEAT_WHOLE_MEASUREMENT_KEYPAIRGEN   = (short) 3;
     
     public static final byte TAG_EARLY_ALLOCATION      	= (byte) 0x66;
     public static final byte TAG_DELAYED_ALLOCATION     = (byte) 0x77;

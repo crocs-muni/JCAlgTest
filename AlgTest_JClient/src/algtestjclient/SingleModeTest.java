@@ -242,6 +242,21 @@ public class SingleModeTest {
     public static final String AEADCIPHER_STR[] = {"javacardx.crypto.AEADCipher",
         //3.0.5
         "CIPHER_AES_CCM#3.0.5", "CIPHER_AES_GCM#3.0.5", "ALG_AES_CCM#3.0.5", "ALG_AES_GCM#3.0.5"
+    };
+    // Order follows PQC_NAMES: expanded private key, then ATTR_SEED key, for each parameter set
+    public static final String PQCKEYFACTORY_STR[] = {"javacardx.security.pqc.PQCKeyFactory",
+        //3.2
+        "ML_KEM_512#3.2", "ML_KEM_512 ATTR_SEED#3.2", "ML_KEM_768#3.2", "ML_KEM_768 ATTR_SEED#3.2", "ML_KEM_1024#3.2", "ML_KEM_1024 ATTR_SEED#3.2",
+        "ML_DSA_44#3.2", "ML_DSA_44 ATTR_SEED#3.2", "ML_DSA_65#3.2", "ML_DSA_65 ATTR_SEED#3.2", "ML_DSA_87#3.2", "ML_DSA_87 ATTR_SEED#3.2"
+    };
+    public static final String KEM_STR[] = {"javacardx.crypto.kem.KEM ALG_ML_KEM",
+        //3.2
+        "ML_KEM_512#3.2", "ML_KEM_768#3.2", "ML_KEM_1024#3.2"
+    };
+    public static final String SIGNATURE_MLDSA_STR[] = {"javacard.security.Signature ML-DSA",
+        //3.2
+        "SIG_CIPHER_ML_DSA PAD_NULL ALG_NULL#3.2", "SIG_CIPHER_ML_DSA_EXTERNAL_MU PAD_NULL ALG_NULL#3.2",
+        "SIG_CIPHER_ML_DSA_EXPAND_SEED PAD_NULL ALG_NULL#3.2", "SIG_CIPHER_ML_DSA_EXTERNAL_MU_EXPAND_SEED PAD_NULL ALG_NULL#3.2"
     };    
     
     /**
@@ -662,6 +677,7 @@ public class SingleModeTest {
      * Byte array containing lengths of keys in 'javacard.security.KeyPair' class in hexadecimal form.
      * Every line is one key length value.
      */
+    // BUGBUG: KEY_LENGTHS_HEX needs refactoring, this construction with absolute offsets is very fragile to any addition. Replace with KEYBUILDER_TEST_CFGS style 
     public static final byte[] KEY_LENGTHS_HEX = {
         // class EC FP [00 - 15]
         (byte) 0x00, (byte) 0x70, // [00,01] - 112
@@ -677,7 +693,7 @@ public class SingleModeTest {
         (byte) 0x00, (byte) 0x83, // [18,19] - 131
         (byte) 0x00, (byte) 0xA3, // [20,21] - 163
         (byte) 0x00, (byte) 0xC1, // [22,23] - 193
-        // classes RSA, RSACRT [24 - 43]
+        // classes RSA, RSACRT [24 - 45]
         (byte) 0x02, (byte) 0x00, // [24,25] - 512
         (byte) 0x02, (byte) 0xE0, // [26,27] - 736
         (byte) 0x03, (byte) 0x00, // [28,29] - 768
@@ -687,20 +703,21 @@ public class SingleModeTest {
         (byte) 0x06, (byte) 0x00, // [36,37] - 1536
         (byte) 0x07, (byte) 0xC0, // [38,39] - 1984
         (byte) 0x08, (byte) 0x00, // [40,41] - 2048
-        (byte) 0x10, (byte) 0x00, // [42,43] - 4096
-        // class DES [44 - 49]
-        (byte) 0x00, (byte) 0x40, // [44,45] - 64
-        (byte) 0x00, (byte) 0x80, // [46,47] - 128
-        (byte) 0x00, (byte) 0xC0, // [48,49] - 192
-        // class AES [50 - 55]
-        (byte) 0x00, (byte) 0x80, // [50,51] - 128
-        (byte) 0x00, (byte) 0xC0, // [52,53] - 192
-        (byte) 0x01, (byte) 0x00, // [54,55] - 256
-        // class HMAC [56 - 63]
-        (byte) 0x00, (byte) 0x01, // [56,57] - 1
-        (byte) 0x01, (byte) 0x00, // [58,59] - 256
-        (byte) 0x01, (byte) 0x80, // [60,61] - 384
-        (byte) 0x02, (byte) 0x00, // [62,63] - 512
+        (byte) 0x0C, (byte) 0x00, // [42,43] - 3072
+        (byte) 0x10, (byte) 0x00, // [44,45] - 4096
+        // class DES [46 - 51]
+        (byte) 0x00, (byte) 0x40, // [46,47] - 64
+        (byte) 0x00, (byte) 0x80, // [48,49] - 128
+        (byte) 0x00, (byte) 0xC0, // [50,51] - 192
+        // class AES [52 - 57]
+        (byte) 0x00, (byte) 0x80, // [52,53] - 128
+        (byte) 0x00, (byte) 0xC0, // [54,55] - 192
+        (byte) 0x01, (byte) 0x00, // [56,57] - 256
+        // class HMAC [58 - 65]
+        (byte) 0x00, (byte) 0x01, // [58,59] - 1
+        (byte) 0x01, (byte) 0x00, // [60,61] - 256
+        (byte) 0x01, (byte) 0x80, // [62,63] - 384
+        (byte) 0x02, (byte) 0x00, // [64,65] - 512
     };    
     
     public final static int CLOCKS_PER_SEC = 1000;
@@ -1729,6 +1746,68 @@ public class SingleModeTest {
     }        
     
     /**
+     * Tests post-quantum algorithms from JC 3.2 (preview): key pair generation via
+     * 'javacardx.security.pqc.PQCKeyFactory', 'javacardx.crypto.kem.KEM' instances
+     * and ML-DSA 'javacard.security.Signature' (modular getInstance).
+     * @param file FileOutputStream object containing output file.
+     * @throws Exception
+     */
+    public static void TestClassPQCKeyFactory(FileOutputStream file) throws Exception {
+        String message = "\n" + Utils.GetAlgorithmName(SingleModeTest.PQCKEYFACTORY_STR[0]) + "\r\n";
+        m_SystemOutLogger.println(message);
+        file.write(message.getBytes());
+        ArrayList<Pair<ArrayList<Byte>, String>> algsToTest = new ArrayList<>();
+        for (int i = 0; i < PQC_NAMES.length; i++) {
+            algsToTest.add(pqcParams(PQC_NAMES[i], (byte) 0, PQCKEYFACTORY_STR[1 + 2 * i]));
+            algsToTest.add(pqcParams(PQC_NAMES[i], (byte) 1, PQCKEYFACTORY_STR[2 + 2 * i]));
+        }
+        executeTestsArray(pqcApdu(Consts.CLASS_PQCKEYFACTORY, 3), algsToTest, file);
+    }
+    public static void TestClassKEM(FileOutputStream file) throws Exception {
+        String message = "\n" + Utils.GetAlgorithmName(SingleModeTest.KEM_STR[0]) + "\r\n";
+        m_SystemOutLogger.println(message);
+        file.write(message.getBytes());
+        ArrayList<Pair<ArrayList<Byte>, String>> algsToTest = new ArrayList<>();
+        for (int i = 0; i < 3; i++) { // ML-KEM names only
+            algsToTest.add(pqcParams(PQC_NAMES[i], (byte) 0, KEM_STR[1 + i]));
+        }
+        executeTestsArray(pqcApdu(Consts.CLASS_KEM, 3), algsToTest, file);
+    }
+    public static void TestClassSignatureMLDSA(FileOutputStream file) throws Exception {
+        String message = "\n" + Utils.GetAlgorithmName(SingleModeTest.SIGNATURE_MLDSA_STR[0]) + "\r\n";
+        m_SystemOutLogger.println(message);
+        file.write(message.getBytes());
+        byte[] ciphers = {JCConsts.Signature_SIG_CIPHER_ML_DSA, JCConsts.Signature_SIG_CIPHER_ML_DSA_EXTERNAL_MU, JCConsts.Signature_SIG_CIPHER_ML_DSA_EXPAND_SEED, JCConsts.Signature_SIG_CIPHER_ML_DSA_EXTERNAL_MU_EXPAND_SEED};
+        ArrayList<Pair<ArrayList<Byte>, String>> algsToTest = new ArrayList<>();
+        for (int i = 0; i < ciphers.length; i++) {
+            ArrayList<Byte> params = new ArrayList<>();
+            params.add(JCConsts.MessageDigest_ALG_NULL);
+            params.add(ciphers[i]);
+            params.add(JCConsts.Cipher_PAD_NULL);
+            algsToTest.add(new Pair(params, SIGNATURE_MLDSA_STR[1 + i]));
+        }
+        executeTestsArray(pqcApdu(Consts.CLASS_SIGNATURE_MODULAR, 3), algsToTest, file);
+    }
+    static final short[] PQC_NAMES = {JCConsts.NamedParameterSpec_ML_KEM_512, JCConsts.NamedParameterSpec_ML_KEM_768, JCConsts.NamedParameterSpec_ML_KEM_1024,
+        JCConsts.NamedParameterSpec_ML_DSA_44, JCConsts.NamedParameterSpec_ML_DSA_65, JCConsts.NamedParameterSpec_ML_DSA_87};
+    private static Pair<ArrayList<Byte>, String> pqcParams(short name, byte extra, String label) {
+        ArrayList<Byte> params = new ArrayList<>();
+        params.add((byte) (name >> 8));
+        params.add((byte) name);
+        params.add(extra);
+        return new Pair(params, label);
+    }
+    private static byte[] pqcApdu(byte testClass, int dataLen) {
+        byte[] apdu = new byte[5 + dataLen];
+        apdu[OFFSET_CLA] = Consts.CLA_CARD_ALGTEST;  // for AlgTest applet
+        apdu[OFFSET_INS] = Consts.INS_CARD_TESTSUPPORTEDMODES_SINGLE;  // for AlgTest applet switch to 'TestSupportedModeSingle'
+        apdu[OFFSET_P1] = testClass;
+        apdu[OFFSET_P2] = (byte) 0x00;
+        apdu[OFFSET_LC] = (byte) dataLen;
+        return apdu;
+    }
+
+    /**
      * Method that will test all algorithms in SingleModeTest class.
      * @param file FileOutputStream object containing file for output data.
      * @throws Exception
@@ -1751,6 +1830,9 @@ public class SingleModeTest {
         //TestClassAEADCipher_viaCipher(file);
         TestClassOwnerPINBuilder(file);
         TestClassInitializedMessageDigest(file);
+        TestClassPQCKeyFactory(file);
+        TestClassKEM(file);
+        TestClassSignatureMLDSA(file);
 
         // OneShot versions of objects
         TestClassCipherOneShot(file);

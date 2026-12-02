@@ -76,6 +76,11 @@ public class JCConsts {
     public static final byte Signature_SIG_CIPHER_SM4_MAC128                        = 12;   
     public static final byte Signature_SIG_CIPHER_EDDSA                             = 13;  
     public static final byte Signature_SIG_CIPHER_EDDSAPH                           = 14;  
+    //3.2
+    public static final byte Signature_SIG_CIPHER_ML_DSA                            = 21;  
+    public static final byte Signature_SIG_CIPHER_ML_DSA_EXTERNAL_MU                = 22;  
+    public static final byte Signature_SIG_CIPHER_ML_DSA_EXPAND_SEED                = 23;  
+    public static final byte Signature_SIG_CIPHER_ML_DSA_EXTERNAL_MU_EXPAND_SEED    = 24;  
 
     
     
@@ -665,6 +670,13 @@ public class JCConsts {
     public static final short NamedParameterSpec_SM2                                = 768;  
     public static final short NamedParameterSpec_X25519                             = 259;  
     public static final short NamedParameterSpec_X448                               = 516;   
+    //3.2 (used by PQCKeyFactory and KEM tests)
+    public static final short NamedParameterSpec_ML_KEM_512                         = 1281;  
+    public static final short NamedParameterSpec_ML_KEM_768                         = 1282;  
+    public static final short NamedParameterSpec_ML_KEM_1024                        = 1283;  
+    public static final short NamedParameterSpec_ML_DSA_44                          = 1793;  
+    public static final short NamedParameterSpec_ML_DSA_65                          = 1794;  
+    public static final short NamedParameterSpec_ML_DSA_87                          = 1795;  
     
     // javacard.security.PrimalityTestParamSpec  
     public static final short PrimalityTestParamSpec_MILLER_RABIN_TEST              = 1;   

@@ -7,6 +7,7 @@
   <property name="JC303" value="ext/java_card_kit-3_0_3"/>
   <property name="JC304" value="ext/jc304_kit"/>
   <property name="JC305" value="ext/jc305u3_kit"/>
+  <property name="JC32" value="ext/jc261_kit"/>
   <property name="OP20" value="ext/visa_openplatform-2_0"/>
   <property name="GP211" value="ext/globalplatform-2_1_1"/>
   
@@ -40,6 +41,13 @@
   <target name="build305" description="Builds the CAP file with JCAlgTest applet">
     <javacard jckit="${JC305}">
       <cap output="!uploader/AlgTest_305.cap" sources="src305/AlgTest/" aid="4a43416c6754657374" >
+        <applet class="algtest.JCAlgTestApplet" aid="4a43416c675465737431"/>
+      </cap>
+    </javacard>
+  </target>
+  <target name="build32" description="Builds the CAP file with JCAlgTest applet (JC 3.2 PQC preview API)">
+    <javacard jckit="${JC32}">
+      <cap output="!uploader/AlgTest_32.cap" sources="src32/AlgTest/" aid="4a43416c6754657374"  targetsdk="preview" >
         <applet class="algtest.JCAlgTestApplet" aid="4a43416c675465737431"/>
       </cap>
     </javacard>
